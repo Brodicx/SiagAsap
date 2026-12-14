@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { formatNewsDescription } from '../controllers/newsController.mjs';
 import { getNewsCategory, isRelevantNews } from '../utils/newsFilter.mjs';
 
 test('categorizes seasonal forecasts and hotspot coverage', () => {
@@ -30,4 +31,20 @@ test('does not include unrelated agency or structural-fire stories', () => {
 
 test('keeps wildfire stories that also mention nearby settlements', () => {
     assert.equal(isRelevantNews({ title: 'Karhutla mengancam permukiman warga' }), true);
+});
+
+test('removes Mongabay RSS footer text and caps descriptions at 180 characters', () => {
+    const summary = `${'Ringkasan berita lingkungan yang menjelaskan kondisi hutan dan lahan. '.repeat(3)} The post Judul berita appeared first on Mongabay.co.id.`;
+    const description = formatNewsDescription({ contentSnippet: summary }, 'Mongabay Indonesia');
+
+    assert.doesNotMatch(description, /The post|appeared first on Mongabay/i);
+    assert.ok(description.length <= 180);
+    assert.ok(description.endsWith('...'));
+});
+
+test('uses plain text when RSS content only provides HTML', () => {
+    assert.equal(
+        formatNewsDescription({ content: '<p>Ringkasan &amp; informasi.</p>' }, 'Antara News'),
+        'Ringkasan & informasi.'
+    );
 });

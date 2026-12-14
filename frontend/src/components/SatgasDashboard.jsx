@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileSpreadsheet, Navigation, Phone } from 'lucide-react';
 import { getStatusBadge } from '../utils/helpers';
+import { formatLocalDateTime } from '../utils/time';
 import { StateMessage } from './ui';
 import { fetchReportAttachment } from '../services/api';
 import { getReportDirectionsUrl } from '../utils/reportDirections.js';
@@ -14,9 +15,9 @@ const STATUS_SUMMARY = [
     { key: 'Laporan Palsu', label: 'Ditandai tidak valid' },
 ];
 
-const formatReportDate = (value) => {
+const formatReportDate = (value, timeZone) => {
     const date = new Date(value || '');
-    return Number.isNaN(date.getTime()) ? null : date.toLocaleString('id-ID');
+    return Number.isNaN(date.getTime()) ? null : formatLocalDateTime(date, timeZone);
 };
 
 export default function SatgasDashboard({
@@ -28,6 +29,7 @@ export default function SatgasDashboard({
     isLoading,
     loadError,
     onRetry,
+    timeZone = 'Asia/Jakarta',
 }) {
     const [activeTab, setActiveTab] = useState('overview');
     const [isExporting, setIsExporting] = useState(false);
@@ -45,6 +47,7 @@ export default function SatgasDashboard({
     }));
     const recentReports = reportsList.slice(0, 5);
     const isSuperAdmin = adminUser?.role === 'super_admin';
+    const canDeleteAdmins = adminUser?.can_delete_admins === true;
     const heading = activeTab === 'overview'
         ? 'Ringkasan laporan warga'
         : activeTab === 'reports' ? 'Antrean laporan' : 'Kelola akun admin';
@@ -196,7 +199,11 @@ export default function SatgasDashboard({
             </nav>
 
             {activeTab === 'admins' && isSuperAdmin ? (
-                <AdminManagement adminToken={adminToken} currentAdminId={adminUser.id} />
+                <AdminManagement
+                    adminToken={adminToken}
+                    currentAdminId={adminUser.id}
+                    canDeleteAdmins={canDeleteAdmins}
+                />
             ) : activeTab === 'overview' ? (
                 <div className="space-y-6">
                     {isLoading ? (
@@ -240,7 +247,7 @@ export default function SatgasDashboard({
                                 ) : (
                                     <ul className="mt-4 divide-y divide-line border-y border-line">
                                         {recentReports.map((report) => {
-                                            const formattedDate = formatReportDate(report.tgl_lapor);
+                                            const formattedDate = formatReportDate(report.tgl_lapor, timeZone);
                                             return (
                                                 <li key={report.report_id} className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
                                                     <div className="min-w-0">

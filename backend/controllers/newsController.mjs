@@ -7,6 +7,32 @@ const publishedAt = (value) => {
     return Number.isNaN(timestamp) ? 0 : timestamp;
 };
 
+const MAX_DESCRIPTION_LENGTH = 180;
+
+export const formatNewsDescription = (item, sourceName) => {
+    let description = String(item.contentSnippet || item.description || item.content || '')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/&nbsp;|&#160;/gi, ' ')
+        .replace(/&amp;/gi, '&')
+        .replace(/&hellip;|&#8230;/gi, '...')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    if (sourceName === 'Mongabay Indonesia') {
+        description = description
+            .replace(/\s*(?:The post\b[\s\S]*?appeared first on Mongabay(?:\.co\.id)?\.?|This article was originally published on\b[\s\S]*)\s*$/i, '')
+            .trim();
+    }
+
+    if (!description) return 'Klik untuk membaca detail berita.';
+    if (description.length <= MAX_DESCRIPTION_LENGTH) return description;
+
+    const excerpt = description.slice(0, MAX_DESCRIPTION_LENGTH - 3);
+    const wordBoundary = excerpt.lastIndexOf(' ');
+    const end = wordBoundary >= 130 ? wordBoundary : excerpt.length;
+    return `${excerpt.slice(0, end).trimEnd()}...`;
+};
+
 export const getNews = async (req, res) => {
     try {
         const feedSources = [
@@ -53,7 +79,7 @@ export const getNews = async (req, res) => {
         // Format data agar sesuai dengan Frontend
         const formattedData = finalArticles.map(item => ({
             title: item.title,
-            description: item.contentSnippet || item.content || 'Klik untuk membaca detail berita.',
+            description: formatNewsDescription(item, item.sourceName),
             url: item.link,
             image: item.enclosure?.url || null,
             pubDate: item.pubDate || null,

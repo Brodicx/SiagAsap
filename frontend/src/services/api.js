@@ -60,6 +60,9 @@ export const updateAdminAccountStatusApi = (adminId, is_active, token) => adminA
     method: 'PATCH',
     body: JSON.stringify({ is_active }),
 });
+export const deleteAdminAccountApi = (adminId, token) => adminAccountsRequest(`/${adminId}`, token, {
+    method: 'DELETE',
+});
 
 export const fetchIspuByCity = (city) => fetch(`${API_URL}/ispu?city=${city}`).then(r => r.json());
 export const fetchPoskoByCity = (city) => fetch(`${API_URL}/posko?city=${city}`).then(r => r.json());

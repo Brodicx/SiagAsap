@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
     createAdminAccountApi,
+    deleteAdminAccountApi,
     fetchAdminAccounts,
     updateAdminAccountStatusApi,
 } from '../services/api';
@@ -8,12 +9,13 @@ import { StateMessage } from './ui';
 
 const roleLabel = (role) => role === 'super_admin' ? 'Super Admin' : 'Admin';
 
-export default function AdminManagement({ adminToken, currentAdminId }) {
+export default function AdminManagement({ adminToken, currentAdminId, canDeleteAdmins }) {
     const [admins, setAdmins] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
     const [updatingId, setUpdatingId] = useState(null);
+    const [deletingId, setDeletingId] = useState(null);
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [role, setRole] = useState('admin');
@@ -71,11 +73,32 @@ export default function AdminManagement({ adminToken, currentAdminId }) {
         }
     };
 
+    const handleDelete = async (admin) => {
+        if (deletingId !== null || updatingId !== null) return;
+        const confirmed = window.confirm(
+            `Hapus akun ${admin.username} secara permanen? Akun ini tidak dapat digunakan untuk login lagi.`
+        );
+        if (!confirmed) return;
+
+        setDeletingId(admin.admin_id);
+        setError('');
+        setNotice('');
+        try {
+            await deleteAdminAccountApi(admin.admin_id, adminToken);
+            setAdmins((current) => current.filter((item) => item.admin_id !== admin.admin_id));
+            setNotice(`Akun ${admin.username} berhasil dihapus.`);
+        } catch (requestError) {
+            setError(requestError.message);
+        } finally {
+            setDeletingId(null);
+        }
+    };
+
     return (
         <div className="space-y-6">
             <section className="card-panel" aria-labelledby="admin-accounts-title">
                 <h2 id="admin-accounts-title" className="section-title mb-1">Akun admin</h2>
-                <p className="text-sm text-muted">Admin dapat mengelola laporan. Hanya Super Admin yang dapat mengatur akun.</p>
+                <p className="text-sm text-muted">Super Admin dapat membuat akun dan mengubah statusnya. Hanya Super Admin pengelola yang dapat menghapus akun.</p>
                 {error && <p role="alert" className="mt-4 rounded-control bg-[#FBE0E0] p-3 text-sm font-medium text-[#8A1212]">{error}</p>}
                 {notice && <p role="status" className="mt-4 rounded-control bg-emerald-50 p-3 text-sm font-medium text-emerald-900">{notice}</p>}
 
@@ -109,19 +132,33 @@ export default function AdminManagement({ adminToken, currentAdminId }) {
                                         <p className="break-all font-semibold text-ink">{admin.username}</p>
                                         <p className="mt-1 text-sm text-muted">
                                             {roleLabel(admin.role)} · {admin.is_active ? 'Aktif' : 'Nonaktif'}
+                                            {canDeleteAdmins && admin.admin_id === currentAdminId && ' · Pengelola utama'}
                                         </p>
                                     </div>
-                                    <button
-                                        type="button"
-                                        onClick={() => handleToggleStatus(admin)}
-                                        disabled={updatingId !== null || (admin.admin_id === currentAdminId && admin.is_active)}
-                                        aria-label={`${admin.is_active ? 'Nonaktifkan' : 'Aktifkan'} akun ${admin.username}`}
-                                        className="btn-line w-full sm:w-auto"
-                                    >
-                                        {updatingId === admin.admin_id
-                                            ? 'Menyimpan'
-                                            : admin.is_active ? 'Nonaktifkan' : 'Aktifkan'}
-                                    </button>
+                                    <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleToggleStatus(admin)}
+                                            disabled={updatingId !== null || deletingId !== null || (admin.admin_id === currentAdminId && admin.is_active)}
+                                            aria-label={`${admin.is_active ? 'Nonaktifkan' : 'Aktifkan'} akun ${admin.username}`}
+                                            className="btn-line w-full sm:w-auto"
+                                        >
+                                            {updatingId === admin.admin_id
+                                                ? 'Menyimpan'
+                                                : admin.is_active ? 'Nonaktifkan' : 'Aktifkan'}
+                                        </button>
+                                        {canDeleteAdmins && admin.admin_id !== currentAdminId && (
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDelete(admin)}
+                                                disabled={updatingId !== null || deletingId !== null}
+                                                aria-label={`Hapus akun ${admin.username}`}
+                                                className="btn-line w-full text-rose-700 hover:bg-rose-50 active:bg-rose-100 sm:w-auto"
+                                            >
+                                                {deletingId === admin.admin_id ? 'Menghapus' : 'Hapus'}
+                                            </button>
+                                        )}
+                                    </div>
                                 </li>
                             ))}
                         </ul>

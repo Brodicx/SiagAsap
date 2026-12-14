@@ -107,8 +107,9 @@ Backend sekarang memakai PostgreSQL dan membaca konfigurasi berikut:
 - `ADMIN_USERNAME`
 - `ADMIN_PASSWORD`
 - `ADMIN_SESSION_SECRET` (minimal 32 karakter acak)
+- `ADMIN_MANAGER_USERNAME` (opsional, bawaan `siagadmin`)
 
-Masukkan semua nilai tersebut di pengaturan Environment service backend, bukan di frontend. Buat secret sesi dengan generator lokal seperti `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Jangan mengunggah file `.env` ke GitHub atau menaruh kredensial di kode.
+Masukkan semua nilai tersebut di pengaturan Environment service backend, bukan di frontend. `ADMIN_MANAGER_USERNAME` menentukan satu Super Admin yang boleh menghapus akun admin; jika tidak diatur, nilainya `siagadmin`. Semua Super Admin tetap dapat membuat akun dan mengubah status aktifnya. Buat secret sesi dengan generator lokal seperti `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Jangan mengunggah file `.env` ke GitHub atau menaruh kredensial di kode.
 
 Login admin divalidasi oleh backend. API laporan detail, perubahan status, dan penghapusan laporan memerlukan token admin yang berlaku selama delapan jam. Halaman publik hanya meminta endpoint ringkasan agregat.
 

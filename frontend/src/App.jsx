@@ -423,6 +423,7 @@ export default function App() {
                             isLoading={isLoading}
                             hasError={newsError}
                             onRetry={refetch}
+                            timeZone={timeZone}
                         />
                     </div>
                 )}
@@ -468,6 +469,7 @@ export default function App() {
                         isLoading={isAdminReportsLoading}
                         loadError={adminReportsError}
                         onRetry={loadAdminReports}
+                        timeZone={timeZone}
                     />
                 )}
             </main>

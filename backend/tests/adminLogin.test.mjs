@@ -24,6 +24,7 @@ const withAuthEnvironment = async (values, operation) => {
         ADMIN_USERNAME: process.env.ADMIN_USERNAME,
         ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
         ADMIN_SESSION_SECRET: process.env.ADMIN_SESSION_SECRET,
+        ADMIN_MANAGER_USERNAME: process.env.ADMIN_MANAGER_USERNAME,
     };
     Object.assign(process.env, values);
     try {
@@ -50,11 +51,19 @@ test('logs in an active database admin and signs its account ID into the token',
     });
 
     try {
-        await withAuthEnvironment({ ADMIN_SESSION_SECRET: secret }, async () => {
+        await withAuthEnvironment({
+            ADMIN_SESSION_SECRET: secret,
+            ADMIN_MANAGER_USERNAME: 'siagadmin',
+        }, async () => {
             const response = createResponse();
             await loginAdmin({ body: { username: 'Petugas', password: 'password-admin-yang-aman' } }, response);
             assert.equal(response.statusCode, 200);
-            assert.deepEqual(response.body.admin, { id: 22, username: 'petugas', role: 'admin' });
+            assert.deepEqual(response.body.admin, {
+                id: 22,
+                username: 'petugas',
+                role: 'admin',
+                can_delete_admins: false,
+            });
             assert.equal(getAdminTokenClaims(response.body.token, secret).sub, 22);
         });
     } finally {
@@ -89,6 +98,7 @@ test('creates the first environment-configured account as Super Admin only when 
             ADMIN_USERNAME: 'InitialAdmin',
             ADMIN_PASSWORD: 'initial-bootstrap-password',
             ADMIN_SESSION_SECRET: secret,
+            ADMIN_MANAGER_USERNAME: 'initialadmin',
         }, async () => {
             const response = createResponse();
             await loginAdmin(
@@ -98,6 +108,7 @@ test('creates the first environment-configured account as Super Admin only when 
             assert.equal(response.statusCode, 200);
             assert.match(insertedAccount[1], /^scrypt\$/);
             assert.equal(response.body.admin.role, 'super_admin');
+            assert.equal(response.body.admin.can_delete_admins, true);
         });
     } finally {
         db.query = originalQuery;

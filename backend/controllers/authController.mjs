@@ -1,7 +1,9 @@
     import db from '../config/db.mjs';
     import {
         createAdminToken,
+        getAdminManagerUsername,
         hashAdminPassword,
+        isAdminManager,
         isValidAdminPassword,
         normalizeAdminUsername,
         safeStringEqual,
@@ -60,7 +62,12 @@
             return res.json({
                 success: true,
                 token: createAdminToken(ADMIN_SESSION_SECRET, admin),
-                admin: { id: admin.admin_id, username: admin.username, role: admin.role },
+                admin: {
+                    id: admin.admin_id,
+                    username: admin.username,
+                    role: admin.role,
+                    can_delete_admins: isAdminManager(admin),
+                },
                 expires_in: 8 * 60 * 60,
             });
         } catch (error) {
@@ -170,4 +177,54 @@
         } finally {
             client?.release();
         }
+};
+
+export const deleteAdminAccount = async (req, res) => {
+    const adminId = Number(req.params.adminId);
+    if (!Number.isSafeInteger(adminId) || adminId < 1) {
+        return res.status(400).json({ success: false, error: 'Permintaan penghapusan akun admin tidak valid.' });
+    }
+    if (adminId === req.admin.admin_id) {
+        return res.status(400).json({ success: false, error: 'Anda tidak dapat menghapus akun sendiri.' });
+    }
+
+    let client;
+    try {
+        client = await db.connect();
+        await client.query('BEGIN');
+        await client.query('SELECT pg_advisory_xact_lock(6400197)');
+        const accountResult = await client.query(
+            `SELECT admin_id, username, role FROM admin_accounts
+             WHERE admin_id = $1 FOR UPDATE`,
+            [adminId]
+        );
+        const account = accountResult.rows[0];
+        if (!account) {
+            await client.query('ROLLBACK');
+            return res.status(404).json({ success: false, error: 'Akun admin tidak ditemukan.' });
+        }
+        if (account.username === getAdminManagerUsername()) {
+            await client.query('ROLLBACK');
+            return res.status(409).json({ success: false, error: 'Akun Super Admin pengelola tidak dapat dihapus.' });
+        }
+
+        const result = await client.query(
+            `DELETE FROM admin_accounts
+             WHERE admin_id = $1
+             RETURNING admin_id, username, role`,
+            [adminId]
+        );
+        await client.query('COMMIT');
+        return res.json({ success: true, data: result.rows[0] });
+    } catch (error) {
+        if (client) {
+            await client.query('ROLLBACK').catch((rollbackError) => {
+                console.error('Gagal membatalkan penghapusan akun admin:', rollbackError);
+            });
+        }
+        console.error('Gagal menghapus akun admin:', error);
+        return res.status(500).json({ success: false, error: 'Akun admin belum dapat dihapus.' });
+    } finally {
+        client?.release();
+    }
 };

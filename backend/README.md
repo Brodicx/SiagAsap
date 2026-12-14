@@ -1,6 +1,6 @@
 # Backend local development
 
-The backend uses PostgreSQL. Set `DATABASE_URL` to a PostgreSQL connection string before starting the API. Admin access requires an `ADMIN_SESSION_SECRET` of at least 32 characters. `ADMIN_USERNAME` and `ADMIN_PASSWORD` are used only to create the initial Super Admin when the `admin_accounts` table is empty.
+The backend uses PostgreSQL. Set `DATABASE_URL` to a PostgreSQL connection string before starting the API. Admin access requires an `ADMIN_SESSION_SECRET` of at least 32 characters. `ADMIN_USERNAME` and `ADMIN_PASSWORD` are used only to create the initial Super Admin when the `admin_accounts` table is empty. Every Super Admin can create accounts and change their active status. Only the Super Admin whose username matches `ADMIN_MANAGER_USERNAME` can delete accounts; the default is `siagadmin`.
 
 ## Set up the database
 
@@ -25,7 +25,7 @@ Generate a signing secret locally instead of reusing a database password:
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
 
-Set the generated value and bootstrap credentials in the backend environment only. Run `schema.sql` before the first login so the `admin_accounts` table exists. On the first successful login, the environment credentials become the initial Super Admin only if no admin account exists. Use the Super Admin panel to create and disable accounts; there is no public admin registration. New account passwords are stored as salted scrypt hashes, and existing tokens are rejected as soon as their account is disabled. Admin tokens expire after eight hours. Do not put credentials in frontend variables or commit them.
+Set the generated value and bootstrap credentials in the backend environment only. Run `schema.sql` before the first login so the `admin_accounts` table exists. On the first successful login, the environment credentials become the initial Super Admin only if no admin account exists. The `ADMIN_MANAGER_USERNAME` setting defaults to `siagadmin`; all active Super Admins can view accounts, create accounts, and change account status, while only the designated manager can delete accounts, including other Super Admin accounts. The manager account cannot disable or delete itself. There is no public admin registration. New account passwords are stored as salted scrypt hashes, and existing tokens are rejected as soon as their account is disabled or deleted. Admin tokens expire after eight hours. Do not put credentials in frontend variables or commit them.
 
 When a user searches a city or shares their location, the API queries OpenStreetMap hospitals tagged `amenity=hospital` or `healthcare=hospital` through Overpass within 20 km of the selected point. It verifies the straight-line radius and sorts by distance. If Overpass errors or times out, the API falls back to a bounded Nominatim search; the response metadata identifies the source. Results are cached for 15 minutes and OpenStreetMap requests are queued at no more than one per second. OSM data can still be incomplete or inconsistently tagged; manually entered posko data remains separate. The UI links to OpenStreetMap and displays its required attribution.
 

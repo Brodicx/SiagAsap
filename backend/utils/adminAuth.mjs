@@ -23,6 +23,14 @@ export const normalizeAdminUsername = (value) => {
     return /^[a-z0-9][a-z0-9._@+-]{2,63}$/.test(username) ? username : null;
 };
 
+export const getAdminManagerUsername = () => (
+    normalizeAdminUsername(process.env.ADMIN_MANAGER_USERNAME || 'siagadmin')
+);
+
+export const isAdminManager = (admin) => (
+    admin?.role === 'super_admin' && admin.username === getAdminManagerUsername()
+);
+
 export const isValidAdminPassword = (value) => (
     typeof value === 'string' && value.length >= 12 && value.length <= 128
 );

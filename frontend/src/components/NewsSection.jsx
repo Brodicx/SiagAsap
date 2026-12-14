@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { formatLocalDateTime } from '../utils/time';
 import { StateMessage } from './ui';
 
 const NEWS_CATEGORIES = [
@@ -9,13 +10,13 @@ const NEWS_CATEGORIES = [
     { id: 'edukasi-regulasi', title: 'Edukasi dan regulasi' },
 ];
 
-const formatDate = (value) => {
+const formatDate = (value, timeZone) => {
     if (!value) return '';
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? '' : date.toLocaleString('id-ID');
+    return Number.isNaN(date.getTime()) ? '' : formatLocalDateTime(date, timeZone);
 };
 
-function NewsItem({ news }) {
+function NewsItem({ news, timeZone }) {
     const [imageAvailable, setImageAvailable] = useState(Boolean(news.image));
     const sourceName = news.source?.name || 'Sumber tidak diketahui';
 
@@ -44,7 +45,7 @@ function NewsItem({ news }) {
                         {news.title}
                         <ArrowUpRight size={18} className="mt-1 shrink-0" aria-hidden="true" />
                     </span>
-                    {news.pubDate && <span className="mt-1 block text-sm text-muted">{formatDate(news.pubDate)}</span>}
+                    {news.pubDate && <span className="mt-1 block text-sm text-muted">{formatDate(news.pubDate, timeZone)}</span>}
                     {news.description && <span className="mt-1 block text-[15px] text-muted line-clamp-2">{news.description}</span>}
                 </span>
             </a>
@@ -52,7 +53,7 @@ function NewsItem({ news }) {
     );
 }
 
-export default function NewsSection({ newsList, isLoading, hasError, onRetry }) {
+export default function NewsSection({ newsList, isLoading, hasError, onRetry, timeZone = 'Asia/Jakarta' }) {
     const categories = NEWS_CATEGORIES
         .map((category) => ({
             ...category,
@@ -78,7 +79,7 @@ export default function NewsSection({ newsList, isLoading, hasError, onRetry }) 
                         <div key={category.id}>
                             <h3 className="text-lg font-semibold">{category.title}</h3>
                             <ul className="mt-2 divide-y divide-line border-y border-line">
-                                {category.articles.map((news) => <NewsItem key={news.url || news.title} news={news} />)}
+                                {category.articles.map((news) => <NewsItem key={news.url || news.title} news={news} timeZone={timeZone} />)}
                             </ul>
                         </div>
                     ))}
