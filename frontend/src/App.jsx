@@ -23,6 +23,7 @@ export default function App() {
     const [currentView, setCurrentView] = useState('user');
     const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
     const [adminToken, setAdminToken] = useState('');
+    const [adminUser, setAdminUser] = useState(null);
     const [isAdminLoggingIn, setIsAdminLoggingIn] = useState(false);
     const [isAdminReportsLoading, setIsAdminReportsLoading] = useState(false);
     const [adminReportsError, setAdminReportsError] = useState(false);
@@ -300,11 +301,12 @@ export default function App() {
         setLoginError('');
         try {
             const result = await loginAdminApi(adminEmail, adminPassword);
-            if (!result.success || !result.token) {
+            if (!result.success || !result.token || !result.admin?.id || !['admin', 'super_admin'].includes(result.admin.role)) {
                 setLoginError(result.error || 'Login admin gagal.');
                 return;
             }
             setAdminToken(result.token);
+            setAdminUser(result.admin);
             setIsAdminLoggedIn(true);
             setCurrentView('admin');
             setAdminEmail('');
@@ -321,6 +323,7 @@ export default function App() {
     const handleLogout = () => {
         setIsAdminLoggedIn(false);
         setAdminToken('');
+        setAdminUser(null);
         setReportsList([]);
         setAdminReportsError(false);
         setCurrentView('user');
@@ -459,6 +462,7 @@ export default function App() {
                     <SatgasDashboard
                         reportsList={reportsList}
                         adminToken={adminToken}
+                        adminUser={adminUser}
                         handleUpdateStatus={handleUpdateStatus}
                         handleDeleteReport={handleDeleteReport}
                         isLoading={isAdminReportsLoading}

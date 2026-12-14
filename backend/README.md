@@ -1,6 +1,6 @@
 # Backend local development
 
-The backend uses PostgreSQL. Set `DATABASE_URL` to a PostgreSQL connection string before starting the API. Admin report access also requires `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and an `ADMIN_SESSION_SECRET` of at least 32 characters.
+The backend uses PostgreSQL. Set `DATABASE_URL` to a PostgreSQL connection string before starting the API. Admin access requires an `ADMIN_SESSION_SECRET` of at least 32 characters. `ADMIN_USERNAME` and `ADMIN_PASSWORD` are used only to create the initial Super Admin when the `admin_accounts` table is empty.
 
 ## Set up the database
 
@@ -25,7 +25,7 @@ Generate a signing secret locally instead of reusing a database password:
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
 
-Set the generated value and the admin credentials in the backend environment only. The public homepage reads aggregated report counts; detailed reports and status changes require an admin token that expires after eight hours. Do not put these credentials in frontend variables or commit them.
+Set the generated value and bootstrap credentials in the backend environment only. Run `schema.sql` before the first login so the `admin_accounts` table exists. On the first successful login, the environment credentials become the initial Super Admin only if no admin account exists. Use the Super Admin panel to create and disable accounts; there is no public admin registration. New account passwords are stored as salted scrypt hashes, and existing tokens are rejected as soon as their account is disabled. Admin tokens expire after eight hours. Do not put credentials in frontend variables or commit them.
 
 When a user searches a city or shares their location, the API queries OpenStreetMap hospitals tagged `amenity=hospital` or `healthcare=hospital` through Overpass within 20 km of the selected point. It verifies the straight-line radius and sorts by distance. If Overpass errors or times out, the API falls back to a bounded Nominatim search; the response metadata identifies the source. Results are cached for 15 minutes and OpenStreetMap requests are queued at no more than one per second. OSM data can still be incomplete or inconsistently tagged; manually entered posko data remains separate. The UI links to OpenStreetMap and displays its required attribution.
 

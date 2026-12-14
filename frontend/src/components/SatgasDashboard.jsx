@@ -4,6 +4,7 @@ import { getStatusBadge } from '../utils/helpers';
 import { StateMessage } from './ui';
 import { fetchReportAttachment } from '../services/api';
 import { getReportDirectionsUrl } from '../utils/reportDirections.js';
+import AdminManagement from './AdminManagement';
 
 const STATUS_SUMMARY = [
     { key: 'Menunggu Verifikasi', label: 'Menunggu verifikasi' },
@@ -23,6 +24,7 @@ export default function SatgasDashboard({
     handleUpdateStatus,
     handleDeleteReport,
     adminToken,
+    adminUser,
     isLoading,
     loadError,
     onRetry,
@@ -42,6 +44,10 @@ export default function SatgasDashboard({
         count: reportsList.filter((report) => report.status_penanganan === key).length,
     }));
     const recentReports = reportsList.slice(0, 5);
+    const isSuperAdmin = adminUser?.role === 'super_admin';
+    const heading = activeTab === 'overview'
+        ? 'Ringkasan laporan warga'
+        : activeTab === 'reports' ? 'Antrean laporan' : 'Kelola akun admin';
 
     const handleViewAttachments = async (report) => {
         if (visibleAttachmentsReport === report.report_id) {
@@ -146,15 +152,17 @@ export default function SatgasDashboard({
             <header className="flex flex-col gap-4 rounded-panel bg-slate-900 p-6 text-white md:flex-row md:items-center md:justify-between md:p-8">
                 <div>
                     <p className="text-sm font-semibold uppercase tracking-wide text-slate-300">Ruang kerja petugas</p>
-                    <h1 className="mt-1 text-2xl font-black">{activeTab === 'overview' ? 'Ringkasan laporan warga' : 'Antrean laporan'}</h1>
+                    <h1 className="mt-1 text-2xl font-black">{heading}</h1>
                     <p className="mt-1 text-base text-slate-300">
                         {activeTab === 'overview'
                             ? 'Pantau status laporan dan lihat kiriman terbaru.'
-                            : 'Periksa detail laporan, lalu perbarui status penanganannya.'}
+                            : activeTab === 'reports'
+                                ? 'Periksa detail laporan, lalu perbarui status penanganannya.'
+                                : 'Buat akun petugas dan atur aksesnya.'}
                     </p>
                 </div>
-                <span className="w-fit rounded-control border border-emerald-400/40 bg-emerald-400/10 px-3 py-2 text-sm font-bold text-emerald-300">
-                    Verifikasi aktif
+                <span className="w-fit max-w-full break-all rounded-control border border-emerald-400/40 bg-emerald-400/10 px-3 py-2 text-sm font-bold text-emerald-300">
+                    {isSuperAdmin ? 'Super Admin' : 'Admin'} · {adminUser?.username}
                 </span>
             </header>
 
@@ -175,9 +183,21 @@ export default function SatgasDashboard({
                 >
                     Antrean laporan
                 </button>
+                {isSuperAdmin && (
+                    <button
+                        type="button"
+                        aria-pressed={activeTab === 'admins'}
+                        onClick={() => setActiveTab('admins')}
+                        className={activeTab === 'admins' ? 'btn-ink' : 'btn-line'}
+                    >
+                        Kelola akun admin
+                    </button>
+                )}
             </nav>
 
-            {activeTab === 'overview' ? (
+            {activeTab === 'admins' && isSuperAdmin ? (
+                <AdminManagement adminToken={adminToken} currentAdminId={adminUser.id} />
+            ) : activeTab === 'overview' ? (
                 <div className="space-y-6">
                     {isLoading ? (
                         <StateMessage kind="loading" title="Memuat ringkasan laporan" />

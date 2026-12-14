@@ -31,6 +31,36 @@ export const fetchAdminReports = (token) => fetch(`${API_URL}/reports`, {
     headers: { Authorization: `Bearer ${token}` }
 }).then(r => r.json());
 
+const adminAccountsRequest = async (path, token, options = {}) => {
+    const response = await fetch(`${API_URL}/auth/admins${path}`, {
+        ...options,
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+            ...options.headers,
+        },
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Permintaan akun admin belum dapat diproses.');
+    }
+    return result.data;
+};
+
+export const fetchAdminAccounts = async (token) => {
+    const accounts = await adminAccountsRequest('', token);
+    if (!Array.isArray(accounts)) throw new Error('Daftar akun admin memiliki format yang tidak valid.');
+    return accounts;
+};
+export const createAdminAccountApi = (account, token) => adminAccountsRequest('', token, {
+    method: 'POST',
+    body: JSON.stringify(account),
+});
+export const updateAdminAccountStatusApi = (adminId, is_active, token) => adminAccountsRequest(`/${adminId}/status`, token, {
+    method: 'PATCH',
+    body: JSON.stringify({ is_active }),
+});
+
 export const fetchIspuByCity = (city) => fetch(`${API_URL}/ispu?city=${city}`).then(r => r.json());
 export const fetchPoskoByCity = (city) => fetch(`${API_URL}/posko?city=${city}`).then(r => r.json());
 export const fetchIspuByCoords = (lat, lng) => fetch(`${API_URL}/ispu?lat=${lat}&lng=${lng}`).then(r => r.json());
