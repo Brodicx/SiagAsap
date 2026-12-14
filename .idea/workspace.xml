@@ -5,37 +5,363 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ebec200f-8100-46d2-8054-2ef3e10dafc0" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/backend/.env" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/config/db.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/config/db.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PANDUAN_DEPLOY.md" beforeDir="false" afterPath="$PROJECT_DIR$/PANDUAN_DEPLOY.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/.env.example" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/backend/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/controllers/ispuController.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/controllers/ispuController.mjs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/controllers/newsController.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/controllers/newsController.mjs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/controllers/reportController.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/controllers/reportController.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/.bin/dotenv" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/.bin/dotenv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/.bin/dotenv.cmd" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/.bin/dotenv.cmd" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/.bin/dotenv.ps1" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/.bin/dotenv.ps1" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/.package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/.package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/assert.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/assert/strict.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/async_hooks.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/buffer.buffer.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/buffer.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/child_process.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/cluster.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/console.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/constants.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/crypto.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/dgram.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/diagnostics_channel.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/dns.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/dns/promises.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/domain.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/events.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/ffi.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/fs.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/fs/promises.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/globals.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/globals.typedarray.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/http.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/http2.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/https.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/inspector.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/inspector.generated.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/inspector/promises.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/module.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/net.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/os.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/path.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/path/posix.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/path/win32.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/perf_hooks.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/process.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/punycode.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/querystring.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/quic.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/readline.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/readline/promises.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/repl.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/sea.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/sqlite.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/stream.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/stream/consumers.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/stream/iter.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/stream/promises.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/stream/web.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/string_decoder.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/test.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/test/reporters.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/timers.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/timers/promises.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/tls.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/trace_events.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/ts5.6/buffer.buffer.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/ts5.6/compatibility/float16array.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/ts5.6/globals.typedarray.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/ts5.6/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/ts5.7/compatibility/float16array.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/ts5.7/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/tty.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/url.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/util.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/util/types.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/v8.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/vfs.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/vm.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/wasi.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/abortcontroller.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/blob.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/console.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/crypto.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/domexception.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/encoding.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/events.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/fetch.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/importmeta.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/messaging.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/navigator.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/performance.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/storage.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/streams.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/timers.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/web-globals/url.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/worker_threads.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/zlib.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/@types/node/zlib/iter.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/lib/@types/profiles.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/lib/@types/profiles.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/lib/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/lib/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/lib/profiles/ca/defaults.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/lib/profiles/ca/defaults.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/lib/profiles/ca/proxies.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/lib/profiles/ca/proxies.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/aws-ssl-profiles/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/dotenv/dist/index.cjs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/dotenv/dist/index.cjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/dotenv/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/node_modules/dotenv/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/generate-function/.travis.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/generate-function/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/generate-function/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/generate-function/example.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/generate-function/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/generate-function/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/generate-function/test.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/is-property/.npmignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/is-property/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/is-property/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/is-property/is-property.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/is-property/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/types.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/umd/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/umd/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/umd/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/long/umd/types.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/lru.min/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/lru.min/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/lru.min/browser/lru.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/lru.min/lib/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/lru.min/lib/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/lru.min/lib/index.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/lru.min/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/License" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/auth_41.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/auth_plugins/caching_sha2_password.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/auth_plugins/caching_sha2_password.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/auth_plugins/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/auth_plugins/mysql_clear_password.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/auth_plugins/mysql_native_password.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/auth_plugins/sha256_password.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/base/connection.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/base/pool.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/auth_switch.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/binlog_dump.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/change_user.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/client_handshake.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/close_statement.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/command.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/execute.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/ping.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/prepare.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/query.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/quit.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/register_slave.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/reset_connection.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/commands/server_handshake.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/compressed_protocol.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/connection.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/connection_config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/charset_encodings.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/charsets.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/commands.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/cursor.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/encoding_charset.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/errors.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/field_flags.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/mariadb_client.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/server_status.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/session_track.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/ssl_profiles.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/constants/types.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/create_connection.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/create_pool.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/create_pool_cluster.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/helpers.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packet_parser.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/auth_next_factor.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/auth_switch_request.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/auth_switch_request_more_data.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/auth_switch_response.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/binary_row.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/binlog_dump.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/binlog_query_statusvars.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/change_user.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/close_statement.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/column_definition.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/encode_parameter.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/execute.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/handshake.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/handshake_response.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/packet.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/prepare_statement.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/prepared_statement_header.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/query.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/register_slave.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/reset_connection.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/resultset_header.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/ssl_request.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/text_row.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/packets/typed_parameter.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/parsers/binary_parser.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/parsers/local_date.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/parsers/parser_cache.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/parsers/static_binary_parser.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/parsers/static_text_parser.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/parsers/string.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/parsers/text_parser.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/pool.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/pool_cluster.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/pool_config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/pool_connection.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/promise/capture_local_err.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/promise/connection.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/promise/inherit_events.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/promise/make_done_cb.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/promise/pool.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/promise/pool_cluster.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/promise/pool_connection.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/promise/prepared_statement_info.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/results_stream.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/ring_queue.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/server.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/tls_session_cache.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/lib/tracing.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/promise.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/promise.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/LICENSE.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/info.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/Auth.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/Connection.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/Pool.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/PoolCluster.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/PoolConnection.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/Server.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/Tracing.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/TypedParameter.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/constants/CharsetToEncoding.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/constants/Charsets.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/constants/Types.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/constants/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/parsers/ParserCache.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/parsers/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/parsers/typeCast.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/packets/Field.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/packets/FieldPacket.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/packets/OkPacket.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/packets/ProcedurePacket.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/packets/ResultSetHeader.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/packets/RowDataPacket.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/packets/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/packets/params/ErrorPacketParams.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/packets/params/OkPacketParams.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/sequences/ExecutableBase.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/sequences/Prepare.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/sequences/Query.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/sequences/QueryableBase.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/sequences/Sequence.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/sequences/promise/ExecutableBase.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/mysql2/typings/mysql/lib/protocol/sequences/promise/QueryableBase.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/named-placeholders/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/named-placeholders/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/named-placeholders/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/named-placeholders/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/sql-escaper/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/sql-escaper/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/sql-escaper/lib/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/sql-escaper/lib/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/sql-escaper/lib/index.mjs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/sql-escaper/lib/types.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/sql-escaper/lib/types.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/sql-escaper/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/agent.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/api.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/balanced-pool.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/cache-interceptor.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/cache.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/client-stats.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/client.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/connector.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/content-type.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/cookies.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/diagnostics-channel.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/dispatcher.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/dispatcher1-wrapper.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/env-http-proxy-agent.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/errors.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/eventsource.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/fetch.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/formdata.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/global-dispatcher.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/global-origin.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/h2c-client.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/handlers.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/header.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/interceptors.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/mock-agent.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/mock-call-history.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/mock-client.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/mock-errors.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/mock-interceptor.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/mock-pool.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/patch.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/pool-stats.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/pool.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/proxy-agent.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/readable.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/retry-agent.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/retry-handler.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/round-robin-pool.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/snapshot-agent.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/socks5-proxy-agent.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/util.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/utility.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/webidl.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/node_modules/undici-types/websocket.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/routes/reportRoutes.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/routes/reportRoutes.mjs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/server.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/server.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/utils/ispuHelper.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/utils/ispuHelper.mjs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/AdminLogin.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/AdminLogin.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/IspuSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/IspuSection.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/Navbar.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/Navbar.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/NewsSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/NewsSection.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/PoskoSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/PoskoSection.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/ReportSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/ReportSection.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/SatgasDashboard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/SatgasDashboard.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/SiteFooter.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/SiteFooter.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/ui.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/ui.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/services/api.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/services/api.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/utils/healthAdvice.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/utils/healthAdvice.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/utils/helpers.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/utils/helpers.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/vite.config.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="DatabaseLocalColorSettings">
-    <colors>
-      <entry key="ec6a956f-4194-429d-a140-b34f839ca626" value="" />
-    </colors>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -114,39 +440,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Node.js.App.jsx.executor&quot;: &quot;Debug&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Rebasing main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/setia/OneDrive/Documents/Pelatihan BBPVP/SiagAsap&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2026.2.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Node.js.App.jsx.executor": "Debug",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "javascript.preferred.runtime.type.id": "node",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/setia/OneDrive/Documents/Pelatihan BBPVP/SiagAsap",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2026.2.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\setia\OneDrive\Documents\SiagAsap\frontend\src" />
@@ -189,6 +515,7 @@
       <workItem from="1795156251080" duration="1421000" />
       <workItem from="1795158998201" duration="196000" />
       <workItem from="1795159219084" duration="2878000" />
+      <workItem from="1795579820258" duration="1424000" />
     </task>
     <servers />
   </component>

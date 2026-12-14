@@ -17,7 +17,7 @@ export const getKategoriUdara = (aqi) => {
 };
 
 export const fetchOpenMeteoCalculated = async (latitude, longitude, namaLokasi) => {
-    const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=pm2_5`;
+    const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=pm2_5&timezone=auto`;
     const response = await fetch(url);
     const data = await response.json();
 
@@ -30,7 +30,8 @@ export const fetchOpenMeteoCalculated = async (latitude, longitude, namaLokasi) 
             lokasi_wilayah: `Satelit Pemantau (Open-Meteo)`,
             pm25_val: pm25,
             ispu_index: ispuVal,
-            kategori_udara: getKategoriUdara(ispuVal)
+            kategori_udara: getKategoriUdara(ispuVal),
+            zona_waktu: data.timezone,
         };
     }
     return null;

@@ -1,6 +1,6 @@
 import { Lock, CircleAlert } from 'lucide-react';
 
-export default function AdminLogin({ adminEmail, setAdminEmail, adminPassword, setAdminPassword, loginError, handleLoginSubmit }) {
+export default function AdminLogin({ adminEmail, setAdminEmail, adminPassword, setAdminPassword, loginError, handleLoginSubmit, isSubmitting }) {
     return (
         <div className="mx-auto my-10 max-w-md panel p-6 md:p-8">
             <h2 className="flex items-center gap-2 text-2xl font-semibold"><Lock size={22} aria-hidden="true" />Masuk petugas</h2>
@@ -15,7 +15,9 @@ export default function AdminLogin({ adminEmail, setAdminEmail, adminPassword, s
                     <label htmlFor="adm-pass" className="field-label">Kata sandi</label>
                     <input id="adm-pass" type="password" required value={adminPassword} onChange={(e) => setAdminPassword(e.target.value)} className="field" autoComplete="current-password" />
                 </div>
-                <button type="submit" className="btn-ink w-full">Masuk</button>
+                <button type="submit" className="btn-ink w-full" disabled={isSubmitting}>
+                    {isSubmitting ? 'Memverifikasi' : 'Masuk'}
+                </button>
             </form>
         </div>
     );

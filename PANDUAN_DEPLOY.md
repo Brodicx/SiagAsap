@@ -101,11 +101,18 @@ Backend memakai Express dan menjalankan `app.listen()` di `backend/server.mjs`. 
 Backend sekarang memakai PostgreSQL dan membaca konfigurasi berikut:
 
 - `DATABASE_URL`
+- `OVERPASS_URL` (jika memakai endpoint Overpass alternatif)
 - `NOMINATIM_URL` (jika diperlukan)
+- `NOMINATIM_REVERSE_URL` (jika memakai endpoint reverse-geocoding alternatif)
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
+- `ADMIN_SESSION_SECRET` (minimal 32 karakter acak)
 
-Masukkan `DATABASE_URL` di pengaturan Environment service backend, bukan di frontend. Jangan mengunggah file `.env` ke GitHub atau menaruh kredensial di kode.
+Masukkan semua nilai tersebut di pengaturan Environment service backend, bukan di frontend. Buat secret sesi dengan generator lokal seperti `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Jangan mengunggah file `.env` ke GitHub atau menaruh kredensial di kode.
 
-Database PostgreSQL yang diuji sudah memiliki tabel yang diperlukan. Untuk database baru, jalankan `backend/schema.sql` melalui SQL editor provider sebelum backend mulai menerima request. Query ini menyiapkan tabel laporan dan posko, dan tidak menghapus tabel atau data yang sudah ada.
+Login admin divalidasi oleh backend. API laporan detail, perubahan status, dan penghapusan laporan memerlukan token admin yang berlaku selama delapan jam. Halaman publik hanya meminta endpoint ringkasan agregat.
+
+Database PostgreSQL yang diuji sudah memiliki tabel yang diperlukan. Jalankan `backend/schema.sql` melalui SQL editor provider sebelum backend versi terbaru menerima request, baik untuk database baru maupun yang sudah ada. Skrip ini menyiapkan tabel laporan, posko, dan lampiran, serta mengubah kolom laporan agar kondisi asap dan koordinat boleh kosong tanpa menghapus laporan lama.
 
 Backend juga bisa dicoba sebagai project terpisah di Vercel dengan memilih aplikasi backend dan Root Directory `backend`. Namun, server yang ada menggunakan `app.listen()`, sehingga perlu memastikan format entry point-nya sesuai runtime Vercel sebelum mengandalkannya. Untuk backend Express yang berjalan sebagai server biasa, Web Service seperti Render lebih sederhana.
 

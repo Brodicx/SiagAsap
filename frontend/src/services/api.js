@@ -1,22 +1,35 @@
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api').replace(/\/+$/, '');
 
 export const fetchAllInitialData = async () => {
-    const [resIspu, resReports, resPosko, resNews, resTopIspu] = await Promise.all([
+    const [resIspu, resPosko, resNews, resTopIspu, resReportSummary] = await Promise.all([
         fetch(`${API_URL}/ispu`).then(r => r.json()),
-        fetch(`${API_URL}/reports`).then(r => r.json()),
         fetch(`${API_URL}/posko`).then(r => r.json()),
-        fetch(`${API_URL}/news`).then(r => r.json()),
-        fetch(`${API_URL}/ispu/top`).then(r => r.json())
+        fetch(`${API_URL}/news`).then(r => r.json()).catch(() => ({ success: false, data: [] })),
+        fetch(`${API_URL}/ispu/top`).then(r => r.json()),
+        fetch(`${API_URL}/reports/summary`).then(r => r.json()).catch(() => ({ success: false, data: null }))
     ]);
 
     return {
         ispu: resIspu?.success ? resIspu.data : [],
-        reports: resReports?.success ? resReports.data : [],
         posko: resPosko?.success ? resPosko.data : [],
         news: resNews?.success ? resNews.data : [],
-        topIspu: resTopIspu?.success ? resTopIspu.data : []
+        newsError: !resNews?.success,
+        topIspu: resTopIspu?.success ? resTopIspu.data : [],
+        cityCounts: resTopIspu?.meta ?? {},
+        reportSummary: resReportSummary?.success ? resReportSummary.data : null,
+        reportSummaryError: !resReportSummary?.success,
     };
 };
+
+export const loginAdminApi = (username, password) => fetch(`${API_URL}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password })
+}).then(r => r.json());
+
+export const fetchAdminReports = (token) => fetch(`${API_URL}/reports`, {
+    headers: { Authorization: `Bearer ${token}` }
+}).then(r => r.json());
 
 export const fetchIspuByCity = (city) => fetch(`${API_URL}/ispu?city=${city}`).then(r => r.json());
 export const fetchPoskoByCity = (city) => fetch(`${API_URL}/posko?city=${city}`).then(r => r.json());
@@ -25,18 +38,54 @@ export const fetchPoskoByCoords = (lat, lng) => fetch(`${API_URL}/posko?lat=${la
 export const fetchHospitalsByCoords = (lat, lng) =>
     fetch(`${API_URL}/hospitals?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}`).then(r => r.json());
 
-export const sendReport = (data) => fetch(`${API_URL}/reports`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-}).then(r => r.json());
+export const searchLocations = async (query) => {
+    const response = await fetch(`${API_URL}/hospitals/search?q=${encodeURIComponent(query)}`);
+    const result = await response.json();
+    if (!response.ok || !result.success || !Array.isArray(result.data)) {
+        throw new Error(result.error || 'Saran tempat belum dapat dimuat.');
+    }
+    return result.data;
+};
 
-export const updateReportStatusApi = (id, newStatus) => fetch(`${API_URL}/reports/${id}`, {
+export const reverseGeocode = async (lat, lng) => {
+    const response = await fetch(
+        `${API_URL}/hospitals/reverse?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}`
+    );
+    const result = await response.json();
+    if (!response.ok || !result.success || !result.data?.display_name) {
+        throw new Error(result.error || 'Alamat untuk titik ini belum dapat ditemukan.');
+    }
+    return result.data.display_name;
+};
+
+export const sendReport = (data) => {
+    const body = new FormData();
+    Object.entries(data).forEach(([key, value]) => {
+        if (key === 'attachments') {
+            value.forEach((file) => body.append(key, file, file.name));
+        } else if (value != null) {
+            body.append(key, value);
+        }
+    });
+
+    return fetch(`${API_URL}/reports`, { method: 'POST', body }).then(r => r.json());
+};
+
+export const fetchReportAttachment = async (reportId, attachmentId, token) => {
+    const response = await fetch(`${API_URL}/reports/${reportId}/attachments/${attachmentId}`, {
+        headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!response.ok) throw new Error('Lampiran belum dapat dimuat.');
+    return response.blob();
+};
+
+export const updateReportStatusApi = (id, newStatus, token) => fetch(`${API_URL}/reports/${id}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify({ status_penanganan: newStatus })
 }).then(r => r.json());
 
-export const deleteReportApi = (id) => fetch(`${API_URL}/reports/${id}`, {
-    method: 'DELETE'
+export const deleteReportApi = (id, token) => fetch(`${API_URL}/reports/${id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` }
 }).then(r => r.json());

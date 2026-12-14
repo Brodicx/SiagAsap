@@ -1,13 +1,21 @@
 export const calculateDistance = (lat1, lon1, lat2, lon2) => {
-    if (!lat1 || !lon1 || !lat2 || !lon2) return null;
+    const coordinates = [lat1, lon1, lat2, lon2].map((value) => {
+        if (value == null || String(value).trim() === '') return null;
+        const coordinate = Number(value);
+        return Number.isFinite(coordinate) ? coordinate : null;
+    });
+    if (coordinates.some((coordinate) => coordinate == null)) return null;
+    const [latitude1, longitude1, latitude2, longitude2] = coordinates;
+    if (latitude1 < -90 || latitude1 > 90 || latitude2 < -90 || latitude2 > 90 ||
+        longitude1 < -180 || longitude1 > 180 || longitude2 < -180 || longitude2 > 180) return null;
     const R = 6371;
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const dLat = (latitude2 - latitude1) * Math.PI / 180;
+    const dLon = (longitude2 - longitude1) * Math.PI / 180;
     const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.cos(latitude1 * Math.PI / 180) * Math.cos(latitude2 * Math.PI / 180) *
         Math.sin(dLon / 2) * Math.sin(dLon / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return (R * c).toFixed(1);
+    return R * c;
 };
 
 export const getIspuColor = (kategori) => {

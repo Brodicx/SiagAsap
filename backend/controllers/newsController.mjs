@@ -1,43 +1,54 @@
 import Parser from 'rss-parser';
+import { getNewsCategory } from '../utils/newsFilter.mjs';
 
 const parser = new Parser();
+const publishedAt = (value) => {
+    const timestamp = Date.parse(value || '');
+    return Number.isNaN(timestamp) ? 0 : timestamp;
+};
 
 export const getNews = async (req, res) => {
     try {
-        // Daftar beberapa RSS Feed berita nasional
-        const feedUrls = [
-            'https://www.antaranews.com/rss/terkini.xml',
-            'https://www.antaranews.com/rss/lingkungan.xml',
-            'https://www.republika.co.id/rss/nusantara'
+        const feedSources = [
+            { url: 'https://www.antaranews.com/rss/terkini.xml', sourceName: 'Antara News' },
+            { url: 'https://www.antaranews.com/rss/warta-bumi.xml', sourceName: 'Antara Warta Bumi' },
+            { url: 'https://www.republika.co.id/rss/nusantara', sourceName: 'Republika' },
+            { url: 'https://www.cnnindonesia.com/nasional/rss', sourceName: 'CNN Indonesia' },
+            { url: 'https://rss.tempo.co/nasional', sourceName: 'Tempo' },
+            { url: 'https://mongabay.co.id/feed/', sourceName: 'Mongabay Indonesia' },
         ];
 
-        // Ambil semua feed secara bersamaan
-        const feedPromises = feedUrls.map(url => parser.parseURL(url).catch(() => null));
-        const results = await Promise.all(feedPromises);
-
-        // Gabungkan seluruh artikel dari semua sumber
-        let allArticles = [];
-        results.forEach((feed, index) => {
-            if (feed && feed.items) {
-                const sourceName = index === 2 ? 'REPUBLIKA' : 'ANTARA NEWS';
-                feed.items.forEach(item => {
-                    allArticles.push({ ...item, sourceName });
-                });
+        const results = await Promise.all(feedSources.map(async ({ url, sourceName }) => {
+            try {
+                const feed = await parser.parseURL(url);
+                return { sourceName, items: feed.items || [] };
+            } catch (error) {
+                console.error(`Gagal mengambil feed RSS ${sourceName}:`, error);
+                return null;
             }
+        }));
+        if (results.every((feed) => feed === null)) {
+            return res.status(502).json({ success: false, error: 'Sumber berita belum dapat diakses.' });
+        }
+
+        const allArticles = results.flatMap((feed) => (
+            feed ? feed.items.map((item) => ({ ...item, sourceName: feed.sourceName })) : []
+        ));
+
+        const sortedArticles = allArticles
+            .map((item) => ({ ...item, newsCategory: getNewsCategory(item) }))
+            .filter((item) => item.newsCategory && item.title && item.link)
+            .sort((a, b) => publishedAt(b.pubDate) - publishedAt(a.pubDate));
+        const seenLinks = new Set();
+        const categoryCounts = new Map();
+        const finalArticles = sortedArticles.filter((item) => {
+            if (seenLinks.has(item.link)) return false;
+            seenLinks.add(item.link);
+            const count = categoryCounts.get(item.newsCategory) || 0;
+            if (count >= 3) return false;
+            categoryCounts.set(item.newsCategory, count + 1);
+            return true;
         });
-
-        // Kata kunci spesifik Karhutla
-        const keywords = ['karhutla', 'asap', 'kebakaran', 'hutan', 'ispu', 'bencana', 'bmkg', 'bpbd'];
-
-        // Filter artikel yang memiliki kata kunci Karhutla
-        let filteredArticles = allArticles.filter(item => {
-            const title = (item.title || '').toLowerCase();
-            const content = (item.contentSnippet || item.content || '').toLowerCase();
-            return keywords.some(key => title.includes(key) || content.includes(key));
-        });
-
-        // Ambil 4 berita teratas
-        const finalArticles = (filteredArticles.length > 0 ? filteredArticles : allArticles).slice(0, 4);
 
         // Format data agar sesuai dengan Frontend
         const formattedData = finalArticles.map(item => ({
@@ -45,12 +56,14 @@ export const getNews = async (req, res) => {
             description: item.contentSnippet || item.content || 'Klik untuk membaca detail berita.',
             url: item.link,
             image: item.enclosure?.url || null,
+            pubDate: item.pubDate || null,
+            category: item.newsCategory,
             source: { name: item.sourceName || 'BERITA TERKINI' }
         }));
 
         return res.json({ success: true, data: formattedData });
     } catch (err) {
         console.error("🔥 ERROR MULTI-RSS NEWS:", err.message);
-        return res.json({ success: true, data: [] });
+        return res.status(502).json({ success: false, error: 'Sumber berita belum dapat diakses.' });
     }
 };

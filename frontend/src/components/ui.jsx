@@ -1,5 +1,6 @@
 import { Loader2, SearchX, CircleAlert, Clock } from 'lucide-react';
 import { ISPU_LEVELS, ispuMeta, scalePosition } from '../utils/ispu';
+import { formatLocalTime } from '../utils/time';
 
 export function StatusBadge({ kategori }) {
     const m = ispuMeta(kategori);
@@ -21,13 +22,13 @@ export function AqiScale({ value, kategori }) {
     );
 }
 
-export function SourceMeta({ fetchedAt, className = '' }) {
+export function SourceMeta({ fetchedAt, timeZone = 'Asia/Jakarta', className = '' }) {
     return (
         <p className={`flex items-start gap-2 text-sm text-muted ${className}`}>
             <Clock size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
             <span>
                 Estimasi ISPU dihitung dari PM2.5 pada data model Open-Meteo, bukan pengukuran stasiun atau citra satelit langsung.
-                {fetchedAt && <> Dimuat pukul {fetchedAt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}.</>}
+                {fetchedAt && <> Dimuat pukul {formatLocalTime(fetchedAt, timeZone)}.</>}
             </span>
         </p>
     );

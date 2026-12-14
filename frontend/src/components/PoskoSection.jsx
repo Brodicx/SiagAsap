@@ -5,10 +5,13 @@ const hasCoords = (p) => p.latitude != null && p.longitude != null && !Number.is
 
 export default function PoskoSection({
     sortedFacilities, showAllFacilities, setShowAllFacilities, userCoords, headerLocation,
-    isLoading, isHospitalLoading, hospitalError, onRetryHospitals
+    isLoading, isHospitalLoading, hospitalError, hospitalSource, onRetryHospitals, onUseLocation, geoError
 }) {
     const shown = showAllFacilities ? sortedFacilities : sortedFacilities.slice(0, 4);
     const rest = sortedFacilities.length - 4;
+    const directionsOrigin = userCoords
+        ? `&origin=${encodeURIComponent(`${userCoords.lat},${userCoords.lng}`)}`
+        : '';
     return (
         <section id="posko" aria-labelledby="h-posko" className="panel scroll-mt-24">
             <div className="p-5 pb-3 md:p-6 md:pb-3">
@@ -17,6 +20,11 @@ export default function PoskoSection({
                     <MapPin size={16} aria-hidden="true" />
                     {userCoords ? `Diurutkan dari yang terdekat ke ${headerLocation === 'LOKASI ANDA (GPS)' ? 'lokasi Anda' : titleOf(headerLocation)}.` : 'Cari kota atau gunakan lokasi Anda untuk melihat rumah sakit dan posko di sekitarnya.'}
                 </p>
+                {hospitalSource === 'nominatim-fallback' && (
+                    <p role="status" className="mt-2 text-sm text-muted">
+                        Layanan pencarian utama sedang tidak tersedia. Daftar rumah sakit berasal dari pencarian cadangan OpenStreetMap dan mungkin kurang lengkap.
+                    </p>
+                )}
             </div>
 
             {isHospitalLoading && <StateMessage kind="loading" title="Memuat rumah sakit di wilayah ini" />}
@@ -29,7 +37,15 @@ export default function PoskoSection({
             {isLoading ? <StateMessage kind="loading" title="Memuat data fasilitas kesehatan" />
                 : sortedFacilities.length === 0
                     ? isHospitalLoading || hospitalError ? null
-                        : <StateMessage kind="empty" title={userCoords ? 'Belum ada fasilitas yang terdaftar untuk wilayah ini' : 'Belum ada posko yang ditambahkan'}>{userCoords ? 'Data rumah sakit bersumber dari OpenStreetMap dan mungkin belum mencakup semua fasilitas. Posko yang dikelola aplikasi juga akan tampil di sini.' : 'Cari kota atau gunakan lokasi Anda untuk mencari rumah sakit dan posko di sekitar wilayah tersebut.'}</StateMessage>
+                        : <StateMessage
+                            kind="empty"
+                            title={userCoords ? 'Belum ada fasilitas yang terdaftar untuk wilayah ini' : 'Belum ada posko yang ditambahkan'}
+                            action={!userCoords && <button type="button" onClick={onUseLocation} className="btn-line">Gunakan lokasi saya</button>}
+                        >
+                            {geoError || (userCoords
+                                ? 'Data rumah sakit bersumber dari OpenStreetMap dan mungkin belum mencakup semua fasilitas. Posko yang dikelola aplikasi juga akan tampil di sini.'
+                                : 'Cari kota di bagian kualitas udara atau gunakan lokasi untuk melihat rumah sakit dan posko di sekitar Anda.')}
+                        </StateMessage>
                     : (
                         <ul className="divide-y divide-line border-t border-line">
                             {shown.map((p, i) => {
@@ -39,7 +55,7 @@ export default function PoskoSection({
                                     <li key={isHospital ? p.hospital_id : (p.posko_id ?? i)} className="flex flex-col gap-3 px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
                                         <div className="min-w-0">
                                             <p className="text-base font-semibold leading-snug">{isHospital ? p.nama : p.nama_posko}
-                                                {p.distance != null && <span className="ml-2 text-sm font-medium text-muted tabular-nums">{p.distance} km</span>}
+                                                {p.distance != null && <span className="ml-2 text-sm font-medium text-muted tabular-nums">{p.distance.toFixed(1)} km</span>}
                                             </p>
                                             <p className="text-[15px] text-muted">{isHospital ? p.alamat : p.lokasi}</p>
                                             {isHospital
@@ -52,7 +68,7 @@ export default function PoskoSection({
                                         </div>
                                         <div className="flex gap-2 shrink-0">
                                             {p.kontak && <a href={`tel:${String(p.kontak).replace(/[^\d+]/g, '')}`} className="btn-line"><Phone size={16} aria-hidden="true" />Telepon</a>}
-                                            {hasCoords(p) && <a href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`} target="_blank" rel="noopener noreferrer" className="btn-line"><Navigation size={16} aria-hidden="true" />Petunjuk arah</a>}
+                                            {hasCoords(p) && <a href={`https://www.google.com/maps/dir/?api=1${directionsOrigin}&destination=${p.latitude},${p.longitude}`} target="_blank" rel="noopener noreferrer" className="btn-line"><Navigation size={16} aria-hidden="true" />Petunjuk arah</a>}
                                         </div>
                                     </li>
                                 );
@@ -62,7 +78,7 @@ export default function PoskoSection({
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3 md:px-6">
                 <p className="text-sm text-muted">
-                    Rumah sakit dicari dari titik wilayah terpilih dalam radius sekitar 20 km; data OpenStreetMap dapat belum lengkap.
+                    Rumah sakit dicari dalam radius sekitar 20 km dari titik terpilih. Jarak yang ditampilkan adalah garis lurus; petunjuk arah mengikuti rute jalan. Data OpenStreetMap dapat belum lengkap.
                     {' '}<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">© kontributor OpenStreetMap</a>
                     {' '}· Stok posko dapat berubah karena waktu pembaruan belum tersedia.
                 </p>

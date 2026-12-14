@@ -8,6 +8,7 @@ import reportRoutes from './routes/reportRoutes.mjs';
 import newsRoutes from './routes/newsRoutes.mjs';
 import poskoRoutes from './routes/poskoRoutes.mjs';
 import hospitalRoutes from './routes/hospitalRoutes.mjs';
+import authRoutes from './routes/authRoutes.mjs';
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/news', newsRoutes);
 app.use('/api/posko', poskoRoutes);
 app.use('/api/hospitals', hospitalRoutes);
+app.use('/api/auth', authRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {

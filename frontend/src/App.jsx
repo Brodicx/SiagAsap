@@ -7,6 +7,7 @@ import ReportSection from './components/ReportSection';
 import PoskoSection from './components/PoskoSection';
 import NewsSection from './components/NewsSection';
 import SiteFooter from './components/SiteFooter';
+import ReportSummary from './components/ReportSummary';
 import { LocateFixed, ArrowDown, ArrowLeft } from 'lucide-react';
 import AdminLogin from './components/AdminLogin';
 import SatgasDashboard from './components/SatgasDashboard';
@@ -15,12 +16,16 @@ import { calculateDistance } from './utils/helpers';
 import {
     fetchAllInitialData, fetchIspuByCity, fetchPoskoByCity,
     fetchIspuByCoords, fetchPoskoByCoords, fetchHospitalsByCoords, sendReport,
-    updateReportStatusApi, deleteReportApi
+    updateReportStatusApi, deleteReportApi, loginAdminApi, fetchAdminReports
 } from './services/api';
 
 export default function App() {
     const [currentView, setCurrentView] = useState('user');
     const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
+    const [adminToken, setAdminToken] = useState('');
+    const [isAdminLoggingIn, setIsAdminLoggingIn] = useState(false);
+    const [isAdminReportsLoading, setIsAdminReportsLoading] = useState(false);
+    const [adminReportsError, setAdminReportsError] = useState(false);
     const [showAllFacilities, setShowAllFacilities] = useState(false);
 
     const [ispuList, setIspuList] = useState([]);
@@ -28,14 +33,22 @@ export default function App() {
     const [poskoList, setPoskoList] = useState([]);
     const [hospitalList, setHospitalList] = useState([]);
     const [hospitalError, setHospitalError] = useState('');
+    const [hospitalSource, setHospitalSource] = useState('');
     const [isHospitalLoading, setIsHospitalLoading] = useState(false);
     const [newsList, setNewsList] = useState([]);
+    const [newsError, setNewsError] = useState(false);
     const [topIspuList, setTopIspuList] = useState([]);
+    const [cityCounts, setCityCounts] = useState({});
+    const [reportSummary, setReportSummary] = useState(null);
+    const [reportSummaryError, setReportSummaryError] = useState(false);
 
     const [searchIspu, setSearchIspu] = useState('');
     const [isSearching, setIsSearching] = useState(false);
     const [headerLocation, setHeaderLocation] = useState('Seluruh Wilayah');
     const [userCoords, setUserCoords] = useState(null);
+    const [gpsLocation, setGpsLocation] = useState(null);
+    const [isLocationPickerOpen, setIsLocationPickerOpen] = useState(false);
+    const [timeZone, setTimeZone] = useState('Asia/Jakarta');
 
     const [adminEmail, setAdminEmail] = useState('');
     const [adminPassword, setAdminPassword] = useState('');
@@ -44,10 +57,9 @@ export default function App() {
     const [nama, setNama] = useState('');
     const [whatsapp, setWhatsapp] = useState('');
     const [lokasi, setLokasi] = useState('');
-    const [kepekatan, setKepekatan] = useState('Ringan');
+    const [attachments, setAttachments] = useState([]);
     const [reportLat, setReportLat] = useState(null);
     const [reportLng, setReportLng] = useState(null);
-    const [isFetchingLocation, setIsFetchingLocation] = useState(false);
 
     const [isLoading, setIsLoading] = useState(true);
     const [loadError, setLoadError] = useState(false);
@@ -62,13 +74,18 @@ export default function App() {
             const data = await fetchAllInitialData();
             setFetchedAt(new Date());
             setIspuList(data.ispu);
-            setReportsList(data.reports);
             setPoskoList(data.posko);
             setNewsList(data.news);
+            setNewsError(data.newsError);
             setTopIspuList(data.topIspu);
+            setCityCounts(data.cityCounts);
+            setReportSummary(data.reportSummary);
+            setReportSummaryError(data.reportSummaryError);
         } catch (err) {
             console.error('Gagal mengambil data:', err);
             setLoadError(true);
+            setNewsError(true);
+            setReportSummaryError(true);
         } finally {
             setIsLoading(false);
         }
@@ -82,8 +99,10 @@ export default function App() {
 
     const loadHospitals = async (coords) => {
         setHospitalError('');
+        setHospitalSource('');
         if (!coords) {
             setHospitalList([]);
+            setHospitalSource('');
             setIsHospitalLoading(false);
             return;
         }
@@ -93,9 +112,11 @@ export default function App() {
             const result = await fetchHospitalsByCoords(coords.lat, coords.lng);
             if (!result.success || !Array.isArray(result.data)) throw new Error(result.error || 'Gagal memuat rumah sakit.');
             setHospitalList(result.data);
+            setHospitalSource(result.meta?.source || 'overpass');
         } catch (err) {
             console.error('Gagal mengambil rumah sakit:', err);
             setHospitalList([]);
+            setHospitalSource('');
             setHospitalError(err instanceof Error ? err.message : 'Layanan pencarian rumah sakit tidak merespons. Coba lagi nanti.');
         } finally {
             setIsHospitalLoading(false);
@@ -125,6 +146,7 @@ export default function App() {
             setLastQuery('');
             setHeaderLocation('Seluruh Wilayah');
             setUserCoords(null);
+            setTimeZone('Asia/Jakarta');
             await loadHospitals(null);
             fetchData();
             setIsSearching(false);
@@ -142,15 +164,19 @@ export default function App() {
             if (geoRes.results && geoRes.results.length > 0) {
                 coords = { lat: geoRes.results[0].latitude, lng: geoRes.results[0].longitude };
                 setUserCoords(coords);
+                setTimeZone(geoRes.results[0].timezone || 'Asia/Jakarta');
             } else {
                 setUserCoords(null);
+                setTimeZone('Asia/Jakarta');
             }
             const hospitalRequest = loadHospitals(coords);
 
             const resIspu = await fetchIspuByCity(searchIspu);
             if (resIspu.success) { setIspuList(resIspu.data); setFetchedAt(new Date()); setLoadError(false); }
 
-            const resPosko = await fetchPoskoByCity(searchIspu);
+            const resPosko = coords
+                ? await fetchPoskoByCoords(coords.lat, coords.lng)
+                : await fetchPoskoByCity(searchIspu);
             if (resPosko.success) setPoskoList(resPosko.data.length > 0 ? resPosko.data : []);
             await hospitalRequest;
         } catch (err) {
@@ -162,61 +188,68 @@ export default function App() {
         }
     };
 
-    const handleMyLocation = () => {
-        if (!navigator.geolocation) return setGeoError('Browser ini tidak mendukung lokasi. Cari dengan nama kota.');
+    const loadDataForLocation = async (coords, locationName, headerName = locationName) => {
         setShowAllFacilities(false);
         setGeoError('');
-        setLastQuery('');
+        setLastQuery(locationName);
+        setHeaderLocation(headerName);
+        setUserCoords(coords);
+        setSearchIspu('');
+        setIspuList([]);
+        setPoskoList([]);
+        setHospitalList([]);
+        setHospitalError('');
+        setLoadError(false);
         setIsSearching(true);
+        const hospitalRequest = loadHospitals(coords);
 
-        navigator.geolocation.getCurrentPosition(async (position) => {
-            const lat = position.coords.latitude;
-            const lng = position.coords.longitude;
-            const coords = { lat, lng };
-            setUserCoords(coords);
-            setHospitalList([]);
-            setHospitalError('');
-            const hospitalRequest = loadHospitals(coords);
-
-            try {
-                const resIspu = await fetchIspuByCoords(lat, lng);
-                if (resIspu.success) { setIspuList(resIspu.data); setFetchedAt(new Date()); setLoadError(false); }
-
-                const resPosko = await fetchPoskoByCoords(lat, lng);
-                if (resPosko.success) setPoskoList(resPosko.data);
-                await hospitalRequest;
-
-                setHeaderLocation('LOKASI ANDA (GPS)');
-                setSearchIspu('');
-            } catch (err) {
-                console.error("Gagal mengambil data:", err);
-            } finally {
-                setIsSearching(false);
+        try {
+            const resIspu = await fetchIspuByCoords(coords.lat, coords.lng);
+            if (!resIspu.success || !Array.isArray(resIspu.data)) {
+                throw new Error(resIspu.error || 'Data kualitas udara untuk lokasi ini belum dapat dimuat.');
             }
+            setIspuList(resIspu.data.map((item) => ({ ...item, nama_stasiun: locationName })));
+            setFetchedAt(new Date());
+            setTimeZone(resIspu.data[0]?.zona_waktu || 'Asia/Jakarta');
+            setLoadError(false);
+
+            const resPosko = await fetchPoskoByCoords(coords.lat, coords.lng);
+            if (resPosko.success && Array.isArray(resPosko.data)) setPoskoList(resPosko.data);
+            await hospitalRequest;
+        } catch (err) {
+            console.error('Gagal mengambil data untuk lokasi:', err);
+            setIspuList([]);
+            setLoadError(true);
+            setGeoError('Data kualitas udara untuk lokasi ini belum dapat dimuat. Coba lagi nanti.');
+        } finally {
+            setIsSearching(false);
+        }
+    };
+
+    const handleSelectedLocation = (coords, address) => {
+        const addressParts = address.split(',').map((part) => part.trim()).filter(Boolean);
+        const locationName = addressParts.slice(0, 2).join(', ') || 'Lokasi pilihan';
+        const headerName = (addressParts[0] || 'Lokasi pilihan').toUpperCase();
+        loadDataForLocation(coords, locationName, headerName);
+    };
+
+    const handleMyLocation = () => {
+        if (!navigator.geolocation) return setGeoError('Browser ini tidak mendukung lokasi. Cari dengan nama kota atau pilih titik di peta.');
+        setGeoError('');
+        setIsSearching(true);
+        navigator.geolocation.getCurrentPosition(({ coords }) => {
+            setIsSearching(false);
+            setGpsLocation({
+                lat: coords.latitude,
+                lng: coords.longitude,
+                accuracy: coords.accuracy,
+            });
+            setIsLocationPickerOpen(true);
+            document.getElementById('kualitas-udara')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, () => {
             setGeoError('Lokasi tidak dapat dibaca, mungkin izin ditolak. Cari dengan nama kota sebagai gantinya.');
             setIsSearching(false);
-        });
-    };
-
-    const handleGetReportLocation = () => {
-        if (!navigator.geolocation) return setReportStatus({ type: 'error', message: 'Browser ini tidak mendukung lokasi. Tulis alamat atau patokan lokasi secara manual.' });
-        setIsFetchingLocation(true);
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                const lat = pos.coords.latitude;
-                const lng = pos.coords.longitude;
-                setUserCoords({ lat, lng });
-                setReportLat(lat);
-                setReportLng(lng);
-                setLokasi(`Titik GPS: ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
-                setIsFetchingLocation(false);
-            },
-            () => {
-                setReportStatus({ type: 'error', message: 'Titik GPS tidak dapat dibaca. Tulis alamat atau patokan lokasi secara manual.' });
-                setIsFetchingLocation(false);
-            }
-        );
+        }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
     };
 
     const handleSubmitReport = async (e) => {
@@ -225,10 +258,10 @@ export default function App() {
         setIsSubmitting(true);
         setReportStatus(null);
         try {
-            const data = await sendReport({ nama_pelapor: nama, whatsapp, lokasi_deskripsi: lokasi, latitude: reportLat, longitude: reportLng, kepekatan_asap: kepekatan });
+            const data = await sendReport({ nama_pelapor: nama, whatsapp, lokasi_deskripsi: lokasi, latitude: reportLat, longitude: reportLng, attachments });
             if (data.success) {
                 setReportStatus({ type: 'success', message: 'Laporan diterima server dan diteruskan ke petugas untuk diverifikasi.' });
-                setNama(''); setWhatsapp(''); setLokasi(''); setReportLat(null); setReportLng(null);
+                setNama(''); setWhatsapp(''); setLokasi(''); setReportLat(null); setReportLng(null); setAttachments([]);
                 fetchData();
             } else {
                 setReportStatus({ type: 'error', message: 'Server menolak laporan. Data yang Anda isi masih tersimpan, silakan coba kirim lagi.' });
@@ -241,34 +274,80 @@ export default function App() {
         }
     };
 
-    const handleLoginSubmit = (e) => {
-        e.preventDefault();
-        if ((adminEmail === 'admin' || adminEmail === 'admin@bpbd.go.id') && adminPassword === 'admin123') {
-            setIsAdminLoggedIn(true); setCurrentView('admin'); setLoginError(''); setAdminEmail(''); setAdminPassword('');
-        } else {
-            setLoginError('Email/Username atau Password Admin salah!');
+    const loadAdminReports = async (token = adminToken) => {
+        if (!token) return;
+        setIsAdminReportsLoading(true);
+        setAdminReportsError(false);
+        try {
+            const result = await fetchAdminReports(token);
+            if (!result.success || !Array.isArray(result.data)) {
+                throw new Error(result.error || 'Gagal memuat laporan admin.');
+            }
+            setReportsList(result.data);
+        } catch (err) {
+            console.error('Gagal mengambil laporan admin:', err);
+            setReportsList([]);
+            setAdminReportsError(true);
+        } finally {
+            setIsAdminReportsLoading(false);
         }
     };
 
-    const handleLogout = () => { setIsAdminLoggedIn(false); setCurrentView('user'); };
+    const handleLoginSubmit = async (e) => {
+        e.preventDefault();
+        if (isAdminLoggingIn) return;
+        setIsAdminLoggingIn(true);
+        setLoginError('');
+        try {
+            const result = await loginAdminApi(adminEmail, adminPassword);
+            if (!result.success || !result.token) {
+                setLoginError(result.error || 'Login admin gagal.');
+                return;
+            }
+            setAdminToken(result.token);
+            setIsAdminLoggedIn(true);
+            setCurrentView('admin');
+            setAdminEmail('');
+            setAdminPassword('');
+            await loadAdminReports(result.token);
+        } catch (err) {
+            console.error('Gagal masuk admin:', err);
+            setLoginError('Layanan login admin belum dapat diakses. Coba lagi.');
+        } finally {
+            setIsAdminLoggingIn(false);
+        }
+    };
+
+    const handleLogout = () => {
+        setIsAdminLoggedIn(false);
+        setAdminToken('');
+        setReportsList([]);
+        setAdminReportsError(false);
+        setCurrentView('user');
+    };
 
     const handleUpdateStatus = async (id, newStatus) => {
         try {
-            await updateReportStatusApi(id, newStatus);
-            fetchData();
+            const result = await updateReportStatusApi(id, newStatus, adminToken);
+            if (!result.success) throw new Error(result.error || 'Gagal memperbarui status.');
+            await loadAdminReports();
         } catch (err) { console.error('Gagal update:', err); }
     };
 
     const handleDeleteReport = async (id) => {
         if (!window.confirm('Hapus laporan?')) return;
         try {
-            await deleteReportApi(id);
-            fetchData();
+            const result = await deleteReportApi(id, adminToken);
+            if (!result.success) throw new Error(result.error || 'Gagal menghapus laporan.');
+            await loadAdminReports();
         } catch (err) { console.error('Gagal hapus:', err); }
     };
 
     return (
         <div className="min-h-screen bg-canvas font-sans text-ink">
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-surface focus:px-4 focus:py-3 focus:text-ink">
+                Lewati navigasi
+            </a>
             <Navbar
                 currentView={currentView}
                 setCurrentView={setCurrentView}
@@ -277,7 +356,7 @@ export default function App() {
                 handleLogout={handleLogout}
             />
 
-            <main className="mx-auto max-w-[1200px] px-4 py-8 md:px-6 md:py-10">
+            <main id="main-content" className="mx-auto max-w-[1200px] px-4 py-8 md:px-6 md:py-10">
                 {currentView === 'user' && (
                     <div className="space-y-10">
                         <header className="hero-intro max-w-3xl">
@@ -289,6 +368,15 @@ export default function App() {
                             </div>
                         </header>
 
+                        <ReportSummary
+                            summary={reportSummary}
+                            isLoading={isLoading}
+                            hasError={reportSummaryError}
+                            onRetry={refetch}
+                            onReport={() => { setCurrentView('report'); window.scrollTo(0, 0); }}
+                            timeZone={timeZone}
+                        />
+
                         <IspuSection
                             ispuList={ispuList}
                             topIspuList={topIspuList}
@@ -296,14 +384,20 @@ export default function App() {
                             setSearchIspu={setSearchIspu}
                             handleSearchIspu={handleSearchIspu}
                             handleMyLocation={handleMyLocation}
+                            onLocationSelected={handleSelectedLocation}
+                            gpsLocation={gpsLocation}
+                            isLocationPickerOpen={isLocationPickerOpen}
+                            setIsLocationPickerOpen={setIsLocationPickerOpen}
                             isSearching={isSearching}
                             isLoading={isLoading}
                             loadError={loadError}
                             onRetry={refetch}
                             fetchedAt={fetchedAt}
+                            timeZone={timeZone}
                             geoError={geoError}
                             lastQuery={lastQuery}
                             isDefaultView={headerLocation === 'Seluruh Wilayah'}
+                            cityCounts={cityCounts}
                         />
 
                         <PoskoSection
@@ -315,10 +409,18 @@ export default function App() {
                             isLoading={isLoading}
                             isHospitalLoading={isHospitalLoading}
                             hospitalError={hospitalError}
+                            hospitalSource={hospitalSource}
                             onRetryHospitals={() => loadHospitals(userCoords)}
+                            onUseLocation={handleMyLocation}
+                            geoError={geoError}
                         />
 
-                        <NewsSection newsList={newsList} isLoading={isLoading} />
+                        <NewsSection
+                            newsList={newsList}
+                            isLoading={isLoading}
+                            hasError={newsError}
+                            onRetry={refetch}
+                        />
                     </div>
                 )}
 
@@ -335,10 +437,9 @@ export default function App() {
                             nama={nama} setNama={setNama}
                             whatsapp={whatsapp} setWhatsapp={setWhatsapp}
                             lokasi={lokasi} setLokasi={setLokasi}
-                            kepekatan={kepekatan} setKepekatan={setKepekatan}
+                            attachments={attachments} setAttachments={setAttachments}
                             reportLat={reportLat} reportLng={reportLng}
-                            handleGetReportLocation={handleGetReportLocation}
-                            isFetchingLocation={isFetchingLocation}
+                            onLocationSelected={({ lat, lng }) => { setReportLat(lat); setReportLng(lng); }}
                             handleSubmitReport={handleSubmitReport}
                             isSubmitting={isSubmitting}
                             reportStatus={reportStatus}
@@ -350,18 +451,19 @@ export default function App() {
                     <AdminLogin
                         adminEmail={adminEmail} setAdminEmail={setAdminEmail}
                         adminPassword={adminPassword} setAdminPassword={setAdminPassword}
-                        loginError={loginError} handleLoginSubmit={handleLoginSubmit}
+                        loginError={loginError} handleLoginSubmit={handleLoginSubmit} isSubmitting={isAdminLoggingIn}
                     />
                 )}
 
                 {currentView === 'admin' && isAdminLoggedIn && (
                     <SatgasDashboard
                         reportsList={reportsList}
+                        adminToken={adminToken}
                         handleUpdateStatus={handleUpdateStatus}
                         handleDeleteReport={handleDeleteReport}
-                        isLoading={isLoading}
-                        loadError={loadError}
-                        onRetry={refetch}
+                        isLoading={isAdminReportsLoading}
+                        loadError={adminReportsError}
+                        onRetry={loadAdminReports}
                     />
                 )}
             </main>
